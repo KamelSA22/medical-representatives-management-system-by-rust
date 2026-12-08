@@ -3,7 +3,8 @@ use laravel::prelude::*;
 
 use crate::http::requests::index_admin::IndexAdminRequest;
 use crate::http::requests::store_admin::StoreAdminRequest;
-use crate::models::User;
+use crate::http::requests::update_admin::UpdateAdminRequest;
+use crate::models::{Admin, User};
 use crate::services::admin_service;
 
 pub async fn index(Query(request): Query<IndexAdminRequest>) -> laravel::Result<Page> {
@@ -17,5 +18,10 @@ pub async fn store(
     Valid(request): Valid<StoreAdminRequest>,
 ) -> laravel::Result<Redirect> {
     admin_service::store(request, &user).await?;
+    Ok(redirect!(index))
+}
+
+pub async fn update(admin: Admin, Valid(request): Valid<UpdateAdminRequest>) -> laravel::Result<Redirect> {
+    admin_service::update(admin, request).await?;
     Ok(redirect!(index))
 }

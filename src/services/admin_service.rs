@@ -1,10 +1,13 @@
-use laravel::model::create;
+use laravel::db;
+use laravel::model::{create, update};
 use laravel::pagination::Paginator;
 use laravel::prelude::*;
 use laravel::storage;
+use laravel::validation::invalid;
 
 use crate::http::requests::index_admin::IndexAdminRequest;
 use crate::http::requests::store_admin::StoreAdminRequest;
+use crate::http::requests::update_admin::UpdateAdminRequest;
 use crate::models::{Admin, Gender, User};
 
 pub async fn all(filters: &IndexAdminRequest) -> laravel::Result<Paginator<Admin>> {
@@ -50,11 +53,80 @@ pub async fn store(request: StoreAdminRequest, created_by: &User) -> laravel::Re
         }
     })
     .await;
-      if admin.is_err()
+    if admin.is_err()
         && let Some(path) = &profile_pic
     {
         storage::disk("public")?.delete(path).await?;
     }
 
     admin
+}
+
+pub async fn update(mut admin: Admin, request: UpdateAdminRequest) -> laravel::Result<Admin> {
+    let mut user = admin.user().first().await?.or_abort(404)?;
+    let email_taken = User::query()
+        .filter(User::email.eq(&request.email) & !User::id.eq(user.id))
+        .exists()
+        .await?;
+
+    if email_taken {
+        invalid!(email =>"The email has already been taken.");
+    }
+    let old_pic = admin.profile_pic.clone();
+
+    let new_pic = match &request.profile_pic {
+        Some(file) => Some(file.store("admins").disk("public").await?),
+        None => None,
+    };
+    let saved = db::transaction(async |_| {
+        update!(admin {
+            first_name: &request.first_name,
+            last_name: &request.last_name,
+            profile_pic: new_pic.clone().or(old_pic.clone()),
+            mobile_phone: request.mobile_phone,
+            address: request.address,
+            gender: request.gender.unwrap_or(admin.gender),
+            status: request.status,
+        })
+        .await?;
+        update!(user {
+            name: format!("{} {}", request.first_name, request.last_name),
+            email: request.email,
+        })
+        .await?;
+        if let Some(password) = &request.password {
+            update!(user { password }).await?;
+        }
+        Ok(())
+    })
+    .await;
+    let disk = storage::disk("public")?;
+    match (&saved, &new_pic, &old_pic) {
+        (Err(_), Some(new), _) => disk.delete(new).await?,
+        (Ok(_), Some(_), Some(old)) => disk.delete(old).await?,
+        _ => {}
+    }
+    saved?;
+    Ok(admin)
+}
+pub async fn destroy(admin: Admin) -> laravel::Result<()> {
+    let user = admin.user().first().await?;
+    let profile_pic = admin.profile_pic.clone();
+
+    db::transaction(async |_| {
+        admin.delete().await?;
+
+        if let Some(user) = user {
+            user.delete().await?;
+        }
+
+        Ok(())
+    })
+    .await?;
+
+    if let Some(path) = profile_pic {
+        storage::disk("public")?.delete(&path).await?;
+    }
+
+    Ok(())
 }
