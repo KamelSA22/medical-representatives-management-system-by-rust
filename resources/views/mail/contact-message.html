@@ -1,0 +1,14 @@
+{% extends "laravel::mail.message" %}
+{% import "laravel::mail.components" as mail %}
+
+{% block content %}
+    <h1>New contact message</h1>
+
+    {% call mail.panel() %}
+        <strong>Name:</strong> {{ name }}<br>
+        <strong>Email:</strong> {{ email }}<br>
+        <strong>Phone:</strong> {{ phone }}
+    {% endcall %}
+
+    <p>{{ message }}</p>
+{% endblock %}

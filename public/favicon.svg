@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#0284c7"/>
+    </linearGradient>
+    <mask id="crescent">
+      <circle cx="31" cy="33" r="10.5" fill="#fff"/>
+      <circle cx="35.5" cy="31" r="8.5" fill="#000"/>
+    </mask>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <rect x="17" y="14" width="30" height="38" rx="5" fill="#0d1117"/>
+  <rect x="25" y="10" width="14" height="8" rx="3" fill="#0d1117" stroke="#38bdf8" stroke-width="2.5"/>
+  <rect x="17" y="18" width="30" height="34" fill="#38bdf8" mask="url(#crescent)"/>
+</svg>
