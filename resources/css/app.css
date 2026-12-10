@@ -6,9 +6,111 @@
 @source not '../../storage';
 @source not '../../target';
 
+/* Velvet Tier design tokens, from medrep_manager_design_system.md */
 @theme {
-    --font-sans:
-        'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
-    --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+    --color-velvet-bg: #0d1117;
+    --color-velvet-surface: #1c2128;
+    --color-velvet-surface-hover: #21262d;
+    --color-velvet-input: #161b22;
+    --color-velvet-active: #21262d;
+    --color-velvet-border: #30363d;
+    --color-velvet-border-hover: #484f58;
+    --color-velvet-text: #e8e8e8;
+    --color-velvet-text-muted: #9ca3af;
+    --color-velvet-placeholder: #6b7280;
+
+    --color-accent-sky: #0ea5e9;
+    --color-accent-sky-hover: #0284c7;
+    --color-accent-sky-active: #0369a1;
+    --color-accent-cyan: #06b6d4;
+    --color-accent-emerald: #10b981;
+    --color-accent-indigo: #818cf8;
+    --color-accent-rose: #ef4444;
+    --color-accent-violet: #a855f7;
+
+    --color-success-container: #166534;
+    --color-on-success-container: #dcfce7;
+    --color-error-container: #991b1b;
+    --color-on-error-container: #fee2e2;
+    --color-warning-container: #312e81;
+    --color-on-warning-container: #e0e7ff;
+    --color-info-container: #6b21a8;
+    --color-on-info-container: #f3e8ff;
+    --color-primary-container: #0369a1;
+    --color-on-primary-container: #f0f9ff;
+
+    --font-display: 'Changa', 'Noto Sans Arabic', sans-serif;
+    --font-body: 'Noto Sans Arabic', 'Changa', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'Fira Code', ui-monospace, monospace;
+
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --radius-2xl: 20px;
+
+    --spacing-gutter-xs: 4px;
+    --spacing-gutter-sm: 8px;
+    --spacing-gutter-md: 16px;
+    --spacing-gutter-lg: 24px;
+    --spacing-gutter-xl: 32px;
+    --spacing-section: 48px;
+
+    --text-display-md: 36px;
+    --text-display-md--line-height: 44px;
+    --text-headline-lg: 34px;
+    --text-headline-lg--line-height: 42px;
+    --text-headline-md: 24px;
+    --text-headline-md--line-height: 32px;
+    --text-headline-sm: 20px;
+    --text-headline-sm--line-height: 28px;
+    --text-title-lg: 18px;
+    --text-title-lg--line-height: 26px;
+    --text-title-md: 16px;
+    --text-title-md--line-height: 24px;
+    --text-title-sm: 14px;
+    --text-title-sm--line-height: 20px;
+    --text-body-lg: 16px;
+    --text-body-lg--line-height: 26px;
+    --text-body-md: 14px;
+    --text-body-md--line-height: 22px;
+    --text-body-sm: 12px;
+    --text-body-sm--line-height: 18px;
+    --text-label-lg: 14px;
+    --text-label-lg--line-height: 20px;
+    --text-label-md: 12px;
+    --text-label-md--line-height: 16px;
+    --text-label-sm: 11px;
+    --text-label-sm--line-height: 16px;
+}
+
+@layer base {
+    body {
+        @apply bg-velvet-bg font-body text-velvet-text antialiased;
+    }
+
+    ::selection {
+        @apply bg-accent-sky text-velvet-bg;
+    }
+}
+
+.material-symbols-outlined {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    line-height: 1;
+    overflow: hidden;
+    white-space: nowrap;
+    direction: ltr;
+    vertical-align: middle;
+}
+
+/* Leaflet's tiles should match the dark theme. */
+.leaflet-container {
+    background: var(--color-velvet-input);
+    font-family: var(--font-body);
+}
+
+.leaflet-tile-pane {
+    filter: invert(0.92) hue-rotate(180deg) brightness(0.9);
 }
