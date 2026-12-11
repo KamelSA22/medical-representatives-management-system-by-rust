@@ -6,7 +6,7 @@ use laravel::routing::resource;
 use crate::http::handlers::{
     account, admins, cities, contact_messages, conversations, critical_situations, dashboard, doctors, locale,
     medical_representatives, municipalities, password, password_reset_links, password_resets, reports, samples,
-    sessions, settings, specialties, supervisors, tickets, visit_cancellations, visits, website,
+    sessions, settings, specialties, supervisors, tickets, visits, website,
 };
 use crate::http::middleware::require_role;
 use crate::models::Role;
@@ -40,7 +40,7 @@ pub fn routes(route: &mut Router) {
             resource!(doctors::medical_representatives::{index});
             resource!(medical_representatives).parameters([("medical_representatives", "user")]);
             resource!(visits::{index, create, store, show});
-            route.post("/visits/{visit}/cancellation", visit_cancellations::store);
+            route.post("/visits/{visit}/cancel", visits::cancel);
             resource!(conversations::{index, create, store, show});
             resource!(conversations::messages::{store});
         });

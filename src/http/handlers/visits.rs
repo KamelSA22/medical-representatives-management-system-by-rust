@@ -45,3 +45,12 @@ pub async fn show(Authenticated(user): Authenticated<User>, visit: Visit) -> lar
 
     Ok(inertia::render("Visits/Show", props! { visit }))
 }
+
+pub async fn cancel(Authenticated(user): Authenticated<User>, mut visit: Visit) -> laravel::Result<Redirect> {
+    user.authorize(VisitPolicy::cancel, &visit).await?;
+
+    visit_service::cancel(&mut visit).await?;
+
+    inertia::flash("success", "Visit cancelled.")?;
+    Ok(redirect!(show, &visit))
+}

@@ -20,6 +20,5 @@ pub mod settings;
 pub mod specialties;
 pub mod supervisors;
 pub mod tickets;
-pub mod visit_cancellations;
 pub mod visits;
 pub mod website;

@@ -93,11 +93,7 @@ export default function ShowVisit({ visit }: { visit: Visit }) {
                     <Button
                         variant="danger"
                         onClick={() =>
-                            router.post(
-                                `/visits/${visit.id}/cancellation`,
-                                {},
-                                { onFinish: () => setConfirming(false) },
-                            )
+                            router.post(`/visits/${visit.id}/cancel`, {}, { onFinish: () => setConfirming(false) })
                         }
                     >
                         {t('Cancel the visit')}

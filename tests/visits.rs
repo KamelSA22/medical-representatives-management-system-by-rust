@@ -1,4 +1,4 @@
-use app::http::handlers::{visit_cancellations, visits};
+use app::http::handlers::visits;
 use app::models::{Doctor, RepresentativeProfile, Sample, User, Visit, VisitStatus};
 use laravel::model::create;
 use laravel::testing::prelude::*;
@@ -93,7 +93,7 @@ async fn scheduled_visits_can_be_cancelled(app: Application) -> laravel::Result<
     let admin = User::factory().create().await?;
     let visit = Visit::factory().create().await?;
 
-    app.post(route!(visit_cancellations::store, &visit)?)
+    app.post(route!(visits::cancel, &visit)?)
         .acting_as(&admin)
         .await
         .assert_redirect_to(route!(visits::show, &visit)?);
@@ -108,7 +108,7 @@ async fn finished_visits_cannot_be_cancelled(app: Application) -> laravel::Resul
     let admin = User::factory().create().await?;
     let visit = create!(Visit::factory() { status: VisitStatus::Completed }).await?;
 
-    app.post(route!(visit_cancellations::store, &visit)?)
+    app.post(route!(visits::cancel, &visit)?)
         .acting_as(&admin)
         .await
         .assert_forbidden();
